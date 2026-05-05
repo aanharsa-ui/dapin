@@ -1,0 +1,282 @@
+Berikut adalah kode HTML untuk form lengkap data UMKM "Mie Ayam JR" dengan tampilan modern, responsif, dan animasi menarik menggunakan Tailwind CSS.
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Formulir UMKM - Mie Ayam JR</title>
+  <!-- Tailwind CSS + Font Awesome CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Custom Tailwind override untuk smooth animation & extras -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* custom animation fade-in, hover scale, custom smooth */
+    @keyframes fadeSlideUp {
+      0% {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .fade-up {
+      animation: fadeSlideUp 0.5s ease forwards;
+    }
+    .card-hover {
+      transition: all 0.3s ease-in-out;
+    }
+    .card-hover:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 25px -12px rgba(0, 0, 0, 0.15);
+    }
+    .input-transition {
+      transition: all 0.2s ease;
+    }
+    .input-transition:focus {
+      transform: scale(1.01);
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+    }
+    .btn-hover {
+      transition: all 0.2s ease;
+    }
+    .btn-hover:hover {
+      transform: scale(0.97);
+      background-color: #0b5e2e;
+    }
+    /* scroll smooth */
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased p-4 md:p-6">
+
+  <div class="max-w-5xl mx-auto py-6 md:py-10">
+    <!-- Header section with welcome animation -->
+    <div class="text-center mb-8 fade-up">
+      <div class="inline-flex items-center justify-center bg-white/50 backdrop-blur-sm rounded-full px-5 py-2 shadow-sm border border-green-100">
+        <i class="fas fa-store text-green-600 mr-2 text-lg"></i>
+        <span class="text-green-800 font-medium text-sm md:text-base">✨ UMKM Digital Partner ✨</span>
+      </div>
+      <h1 class="text-3xl md:text-4xl font-extrabold mt-5 text-gray-800 tracking-tight">Mie Ayam <span class="text-green-600">JR</span></h1>
+      <p class="text-gray-600 mt-2 max-w-lg mx-auto">Data lengkap bisnis kuliner favorit, siap tampil profesional & modern</p>
+    </div>
+
+    <!-- Grid utama: dua kolom (form detail & daftar produk/info) -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 fade-up" style="animation-delay: 0.1s;">
+      
+      <!-- Kolom KIRI (form data utama UMKM) + tambahan -->
+      <div class="lg:col-span-2 space-y-6">
+        <!-- Kartu Informasi Utama UMKM -->
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-green-100 card-hover transition-all">
+          <div class="bg-gradient-to-r from-green-600 to-emerald-600 px-6 py-4 flex items-center gap-3">
+            <i class="fas fa-building text-white text-xl"></i>
+            <h2 class="text-xl font-bold text-white">Detail Lengkap UMKM</h2>
+            <span class="ml-auto bg-white/20 text-white text-xs px-2 py-1 rounded-full">Form Terintegrasi</span>
+          </div>
+          <div class="p-6 space-y-5">
+            <!-- Nama UMKM -->
+            <div class="flex flex-col sm:flex-row sm:items-center gap-3 border-b border-gray-100 pb-3">
+              <div class="w-32 text-gray-600 font-semibold flex items-center gap-1"><i class="fas fa-utensils text-green-500 w-5"></i> Nama UMKM</div>
+              <div class="flex-1 text-gray-800 font-medium bg-gray-50 p-2 rounded-lg">Mie Ayam JR</div>
+            </div>
+            <!-- Nama Pemilik -->
+            <div class="flex flex-col sm:flex-row sm:items-center gap-3 border-b border-gray-100 pb-3">
+              <div class="w-32 text-gray-600 font-semibold flex items-center gap-1"><i class="fas fa-user-circle text-green-500 w-5"></i> Pemilik</div>
+              <div class="flex-1 text-gray-800 font-medium bg-gray-50 p-2 rounded-lg">Davinho JR</div>
+            </div>
+            <!-- Alamat Lengkap -->
+            <div class="flex flex-col sm:flex-row sm:items-start gap-3 border-b border-gray-100 pb-3">
+              <div class="w-32 text-gray-600 font-semibold flex items-center gap-1"><i class="fas fa-map-marker-alt text-green-500 w-5"></i> Alamat</div>
+              <div class="flex-1 text-gray-800 bg-gray-50 p-2 rounded-lg">Jl. Madrasah no 39</div>
+            </div>
+            <!-- No HP/WhatsApp -->
+            <div class="flex flex-col sm:flex-row sm:items-center gap-3 border-b border-gray-100 pb-3">
+              <div class="w-32 text-gray-600 font-semibold flex items-center gap-1"><i class="fab fa-whatsapp text-green-500 w-5"></i> No. HP / WA</div>
+              <div class="flex-1 text-gray-800 font-medium bg-gray-50 p-2 rounded-lg">085211405368 <span class="text-xs text-green-600 ml-2"><i class="fas fa-check-circle"></i> Aktif</span></div>
+            </div>
+            <!-- Email (opsional) -->
+            <div class="flex flex-col sm:flex-row sm:items-center gap-3 border-b border-gray-100 pb-3">
+              <div class="w-32 text-gray-600 font-semibold flex items-center gap-1"><i class="fas fa-envelope text-green-500 w-5"></i> Email</div>
+              <div class="flex-1 text-gray-800 bg-gray-50 p-2 rounded-lg break-all">davinggwp388@gmail.com <span class="text-gray-400 text-xs ml-1">(opsional)</span></div>
+            </div>
+            <!-- Kategori Usaha -->
+            <div class="flex flex-col sm:flex-row sm:items-center gap-3 border-b border-gray-100 pb-3">
+              <div class="w-32 text-gray-600 font-semibold flex items-center gap-1"><i class="fas fa-tag text-green-500 w-5"></i> Kategori</div>
+              <div class="flex-1"><span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm font-semibold">UMKM Kuliner</span></div>
+            </div>
+            <!-- Jam Operasional -->
+            <div class="flex flex-col sm:flex-row sm:items-center gap-3 border-b border-gray-100 pb-3">
+              <div class="w-32 text-gray-600 font-semibold flex items-center gap-1"><i class="far fa-clock text-green-500 w-5"></i> Jam Operasional</div>
+              <div class="flex-1 text-gray-800 bg-gray-50 p-2 rounded-lg flex items-center gap-2"><i class="fas fa-sun text-yellow-500"></i> 9.00 am - 22.00 pm</div>
+            </div>
+            <!-- Deskripsi Usaha (full) -->
+            <div class="flex flex-col sm:flex-row sm:items-start gap-3 pt-1">
+              <div class="w-32 text-gray-600 font-semibold flex items-center gap-1"><i class="fas fa-align-left text-green-500 w-5"></i> Deskripsi</div>
+              <div class="flex-1 text-gray-700 leading-relaxed bg-green-50 p-3 rounded-xl italic">“Bisnis kuliner populer yang menyajikan mie kuning rebus dengan topping ayam kecap, sayuran, dan kuah kaldu, disukai semua kalangan karena rasa gurih-manis yang khas”</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Produk Unggulan / Nama Produk + harga range + deskripsi singkat -->
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-green-100 card-hover">
+          <div class="bg-gradient-to-r from-emerald-600 to-green-700 px-6 py-4 flex items-center gap-2">
+            <i class="fas fa-trophy text-yellow-200 text-xl"></i>
+            <h2 class="text-xl font-bold text-white">Produk Andalan</h2>
+          </div>
+          <div class="p-6">
+            <div class="flex flex-wrap items-baseline gap-3 mb-4">
+              <div class="bg-green-50 rounded-2xl px-5 py-3 flex-1">
+                <div class="text-sm text-green-700 font-semibold uppercase tracking-wide">Nama Produk</div>
+                <div class="text-2xl font-extrabold text-gray-800 flex items-center gap-2"><i class="fas fa-egg text-yellow-600"></i> Mie Ayam Hayato</div>
+              </div>
+              <div class="bg-gray-50 rounded-2xl px-5 py-3 flex-1">
+                <div class="text-sm text-gray-500 font-semibold">Range Harga</div>
+                <div class="text-2xl font-bold text-green-600">Rp 15.000 - 25.000</div>
+              </div>
+            </div>
+            <div class="mt-2 bg-green-50/40 p-4 rounded-xl">
+              <div class="flex items-start gap-2">
+                <i class="fas fa-star text-yellow-500 mt-1"></i>
+                <p class="text-gray-700 font-medium">✨ Deskripsi singkat: <span class="font-normal">Mie ayam enak, lezat, bergizi, higienis. Perpaduan sempurna antara tekstur kenyal, topping ayam manis gurih dan kuah kaldu hangat.</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kolom KANAN: Daftar Menu dengan Harga (tampilan produk lengkap) + additional -->
+      <div class="space-y-6">
+        <!-- Daftar Produk / Menu Card -->
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-green-100 card-hover">
+          <div class="bg-gradient-to-r from-green-500 to-emerald-500 px-5 py-4 flex justify-between items-center">
+            <h3 class="text-lg font-bold text-white flex items-center gap-2"><i class="fas fa-list-ul"></i> Daftar Menu & Harga</h3>
+            <i class="fas fa-receipt text-white text-lg"></i>
+          </div>
+          <div class="p-4 divide-y divide-green-100">
+            <!-- Produk 1 -->
+            <div class="flex justify-between items-center py-3 hover:bg-green-50/40 px-1 rounded-lg transition">
+              <div class="flex items-center gap-2"><span class="w-6 h-6 bg-green-100 text-green-700 rounded-full flex items-center justify-center text-xs font-bold">1</span> <span class="font-medium text-gray-700">Mie ayam biasa</span></div>
+              <div class="font-semibold text-green-700">Rp 15.000</div>
+            </div>
+            <!-- Produk 2 -->
+            <div class="flex justify-between items-center py-3 hover:bg-green-50/40 px-1 rounded-lg transition">
+              <div class="flex items-center gap-2"><span class="w-6 h-6 bg-green-100 text-green-700 rounded-full flex items-center justify-center text-xs font-bold">2</span> <span class="font-medium text-gray-700">Mie ayam bakso</span></div>
+              <div class="font-semibold text-green-700">Rp 17.000</div>
+            </div>
+            <!-- Produk 3 -->
+            <div class="flex justify-between items-center py-3 hover:bg-green-50/40 px-1 rounded-lg transition">
+              <div class="flex items-center gap-2"><span class="w-6 h-6 bg-green-100 text-green-700 rounded-full flex items-center justify-center text-xs font-bold">3</span> <span class="font-medium text-gray-700">Mie ayam komplit</span></div>
+              <div class="font-semibold text-green-700">Rp 20.000</div>
+            </div>
+            <!-- Produk 4 -->
+            <div class="flex justify-between items-center py-3 hover:bg-green-50/40 px-1 rounded-lg transition">
+              <div class="flex items-center gap-2"><span class="w-6 h-6 bg-green-100 text-green-700 rounded-full flex items-center justify-center text-xs font-bold">4</span> <span class="font-medium text-gray-700">Mie ayam yamin</span></div>
+              <div class="font-semibold text-green-700">Rp 16.000</div>
+            </div>
+            <!-- Produk 5 -->
+            <div class="flex justify-between items-center py-3 hover:bg-green-50/40 px-1 rounded-lg transition">
+              <div class="flex items-center gap-2"><span class="w-6 h-6 bg-green-100 text-green-700 rounded-full flex items-center justify-center text-xs font-bold">5</span> <span class="font-medium text-gray-700">Mie ayam yamin bakso</span></div>
+              <div class="font-semibold text-green-700">Rp 18.000</div>
+            </div>
+            <!-- Produk 6 -->
+            <div class="flex justify-between items-center py-3 hover:bg-green-50/40 px-1 rounded-lg transition">
+              <div class="flex items-center gap-2"><span class="w-6 h-6 bg-green-100 text-green-700 rounded-full flex items-center justify-center text-xs font-bold">6</span> <span class="font-medium text-gray-700">Mie ayam yamin komplit</span></div>
+              <div class="font-semibold text-green-700">Rp 22.000</div>
+            </div>
+          </div>
+          <div class="bg-green-50 px-5 py-3 text-xs text-gray-500 border-t border-green-100 flex justify-between items-center">
+            <span><i class="fas fa-check-circle text-green-500"></i> Pilihan favorit terbanyak</span>
+            <span class="font-semibold text-green-600">tersedia go-food & dine-in</span>
+          </div>
+        </div>
+
+        <!-- Card ekstra informasi kontak & promo singkat (opsional) -->
+        <div class="bg-white rounded-2xl shadow-md p-5 border border-green-100 hover:shadow-lg transition-all duration-300">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center"><i class="fab fa-whatsapp text-green-600 text-xl"></i></div>
+            <h4 class="font-bold text-gray-800">Hubungi kami via WhatsApp</h4>
+          </div>
+          <a href="https://wa.me/6285211405368?text=Halo%20Mie%20Ayam%20JR%2C%20saya%20ingin%20pesan%20menu" target="_blank" class="inline-flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-xl transition w-full justify-center mt-2 btn-hover text-sm font-medium"><i class="fab fa-whatsapp"></i> Chat Sekarang</a>
+          <p class="text-xs text-gray-400 mt-3 text-center">📍 Jl. Madrasah no 39 | Buka 09.00 - 22.00</p>
+        </div>
+
+        <!-- Jam realtime / cuaca kecil? hiasan -->
+        <div class="bg-white/70 backdrop-blur-sm rounded-xl p-3 text-center shadow-sm border border-green-200 text-green-800 text-xs flex items-center justify-center gap-2">
+          <i class="fas fa-clock"></i> <span id="liveJam">Memuat waktu...</span> • <i class="fas fa-mug-hot"></i> Siap saji untukmu
+        </div>
+      </div>
+    </div>
+
+    <!-- Tampilan tambahan Footer atau form interaksi (sederhana) tetapi mewakili bahwa data lengkap UMKM tersedia -->
+    <div class="mt-12 bg-white rounded-2xl shadow-md p-5 border border-green-200 fade-up" style="animation-delay: 0.2s;">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center"><i class="fas fa-store text-green-600 text-xl"></i></div>
+          <div>
+            <p class="font-semibold text-gray-700">Mie Ayam JR by Davinho JR</p>
+            <p class="text-sm text-gray-500">UMKM unggulan dengan cita rasa autentik & pelayanan ramah</p>
+          </div>
+        </div>
+        <div class="flex gap-2">
+          <button class="bg-transparent border border-green-500 text-green-600 px-5 py-2 rounded-full hover:bg-green-50 transition text-sm font-medium flex items-center gap-2"><i class="fas fa-share-alt"></i> Bagikan</button>
+          <button class="bg-green-600 text-white px-5 py-2 rounded-full hover:bg-green-700 transition text-sm font-medium btn-hover flex items-center gap-2" onclick="window.location.href='#menu'"><i class="fas fa-arrow-down"></i> Lihat Menu</button>
+        </div>
+      </div>
+      <hr class="my-4 border-green-100">
+      <div class="text-center text-gray-400 text-xs">© 2025 Mie Ayam JR - Jaminan Halal & Higienis | Semua data telah diverifikasi</div>
+    </div>
+  </div>
+
+  <!-- Tambahan script untuk menampilkan jam realtime & animasi sederhana -->
+  <script>
+    // live jam untuk kesan dinamis
+    function updateClock() {
+      const now = new Date();
+      const options = { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true };
+      const timeString = now.toLocaleTimeString('id-ID', options);
+      const jamElement = document.getElementById('liveJam');
+      if(jamElement) jamElement.innerText = timeString;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+    
+    // Saat halaman dimuat, tambahkan efek fade in untuk seluruh elemen tambahan tanpa library
+    document.addEventListener('DOMContentLoaded', () => {
+      // menambahkan sedikit efek smooth pada load untuk seluruh elemen dengan class fade-up sudah dijalankan oleh CSS
+      // hover card sudah diterapkan, namun kita bisa console log sebagai penanda
+      console.log("Form lengkap UMKM Mie Ayam JR - UI/UX modern siap digunakan");
+      
+      // Optional: tombol share atau notifikasi sederhana (simulasi)
+      const shareBtn = document.querySelector('.bg-transparent.border-green-500');
+      if(shareBtn) {
+        shareBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          alert('✨ Salin tautan profil UMKM: https://mieayamjr.example ✨\nBagikan ke pelanggan!');
+        });
+      }
+      // efek smooth pada navigasi tombol lihat menu
+      const menuBtn = document.querySelector('.bg-green-600.text-white.px-5.py-2.rounded-full');
+      if(menuBtn) {
+        menuBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const menuSection = document.querySelector('.bg-white.rounded-2xl.shadow-lg.overflow-hidden.border.border-green-100'); // card daftar menu
+          if(menuSection) {
+            menuSection.scrollIntoView({ behavior: 'smooth' });
+          } else {
+            window.scrollTo({ top: document.body.scrollHeight * 0.6, behavior: 'smooth' });
+          }
+        });
+      }
+    });
+  </script>
+  <!-- Tailwind sudah termasuk reset. Tampilan modern, animasi hover dan fade up -->
+</body>
+</html>
+```
